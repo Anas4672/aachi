@@ -1,4 +1,5 @@
 interface SectionHeadingProps {
+  headingId?: string;
   eyebrow?: string;
   tamilEyebrow?: string;
   title: string;
@@ -7,6 +8,7 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
+  headingId,
   eyebrow,
   tamilEyebrow,
   title,
@@ -33,7 +35,10 @@ export function SectionHeading({
           )}
         </div>
       )}
-      <h2 className="font-display text-2xl font-semibold tracking-tight text-[#29211D] sm:text-3xl lg:text-4xl">
+      <h2
+        id={headingId}
+        className="font-display text-2xl font-semibold tracking-tight text-[#29211D] sm:text-3xl lg:text-4xl"
+      >
         {title}
       </h2>
       {description && (

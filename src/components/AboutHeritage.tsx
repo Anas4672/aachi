@@ -50,6 +50,7 @@ export function AboutHeritage() {
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <SectionHeading
+              headingId="story-heading"
               eyebrow="Our Story & Tradition"
               tamilEyebrow="தமிழ் பாரம்பரிய விருந்தோம்பல்"
               title={restaurant.story.title}

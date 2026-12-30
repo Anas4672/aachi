@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { MessageCircle, RotateCcw, UtensilsCrossed } from 'lucide-react';
 import {
   MENU_CATEGORIES,
@@ -12,9 +12,20 @@ import { MenuCard } from './MenuCard';
 import { MenuFilter, type DietaryFilter } from './MenuFilter';
 import { SectionHeading } from './SectionHeading';
 
-export function MenuHighlights() {
-  const [activeCategory, setActiveCategory] = useState<MenuCategoryId>('all');
-  const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>('all');
+interface MenuHighlightsProps {
+  activeCategory: MenuCategoryId;
+  onSelectCategory: (category: MenuCategoryId) => void;
+  dietaryFilter: DietaryFilter;
+  onSelectDietary: (dietary: DietaryFilter) => void;
+}
+
+export function MenuHighlights({
+  activeCategory,
+  onSelectCategory,
+  dietaryFilter,
+  onSelectDietary,
+}: MenuHighlightsProps) {
+  const shouldReduceMotion = useReducedMotion();
 
   const itemCounts = useMemo(() => {
     const counts: Record<MenuCategoryId, number> = {
@@ -66,43 +77,50 @@ export function MenuHighlights() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
+            headingId="menu-heading"
             eyebrow="Our Menu"
             tamilEyebrow="நமது உணவு வகைகள்"
-            title="Fresh Tamil Nadu Meals, Biryani & Grill"
-            description="Explore dishes featured on the Aachi Mess & Aachi Hot King signboard along with local favourites. Final prices and daily specials are confirmed directly via phone or WhatsApp."
+            title="Fresh Tamil Nadu Meals, Biryani, Grill & Coffee"
+            description="Explore dishes featured on the Aachi Mess & Aachi Hot King signboard along with South Indian filter coffee and tea. Final prices are confirmed directly via phone or WhatsApp."
           />
 
-          <a
+          <motion.a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full border border-[#B7472A] bg-[#FFF5E9] px-5 py-2.5 text-sm font-semibold text-[#B7472A] transition-colors hover:bg-[#B7472A] hover:text-[#FFFEFA] md:self-auto"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Ask Today&apos;s Menu</span>
-          </a>
+          </motion.a>
         </div>
 
         <div className="mt-8 rounded-2xl border border-[#E8DDD0] bg-[#FFF5E9]/60 p-4 sm:p-5">
           <MenuFilter
             categories={MENU_CATEGORIES}
             activeCategory={activeCategory}
-            onSelectCategory={setActiveCategory}
+            onSelectCategory={onSelectCategory}
             dietaryFilter={dietaryFilter}
-            onSelectDietary={setDietaryFilter}
+            onSelectDietary={onSelectDietary}
             itemCounts={itemCounts}
           />
         </div>
 
         <div id="menu-results" className="mt-8" aria-live="polite">
           {filteredItems.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              <AnimatePresence mode="popLayout">
-                {filteredItems.map((item) => (
-                  <MenuCard key={item.id} item={item} />
-                ))}
-              </AnimatePresence>
-            </div>
+            <motion.div
+              key={`${activeCategory}-${dietaryFilter}`}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {filteredItems.map((item) => (
+                <MenuCard key={item.id} item={item} />
+              ))}
+            </motion.div>
           ) : (
             <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#E8DDD0] bg-[#FFF5E9]/50 px-6 py-14 text-center">
               <UtensilsCrossed
@@ -119,8 +137,8 @@ export function MenuHighlights() {
                 <button
                   type="button"
                   onClick={() => {
-                    setActiveCategory('all');
-                    setDietaryFilter('all');
+                    onSelectCategory('all');
+                    onSelectDietary('all');
                   }}
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#B7472A] px-5 py-2.5 text-sm font-semibold text-[#FFFEFA] hover:bg-[#97371E]"
                 >

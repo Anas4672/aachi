@@ -14,6 +14,7 @@ export function Reviews() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
+            headingId="reviews-heading"
             eyebrow="Customer Voices"
             tamilEyebrow="வாடிக்கையாளர் கருத்துக்கள்"
             title="What Diners Say About Aachi Mess"

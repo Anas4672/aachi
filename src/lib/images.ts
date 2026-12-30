@@ -85,7 +85,15 @@ export const IMAGE_ASSETS: Record<ExtendedImageKey, ImageAssetMeta> = {
     width: 1200,
     height: 900,
     aspectClass: 'aspect-[4/3]',
-    label: 'South Indian Beverages',
+    label: 'South Indian Filter Coffee',
+  },
+  'south-indian-tea': {
+    webpSrc: '/images/south-indian-tea.webp',
+    fallbackSrc: '/images/south-indian-tea.jpg',
+    width: 1200,
+    height: 900,
+    aspectClass: 'aspect-[4/3]',
+    label: 'South Indian Hot Tea',
   },
   'murugan-logo': {
     webpSrc: '/images/murugan-logo.webp',

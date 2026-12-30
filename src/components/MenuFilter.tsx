@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import type { DietaryType, MenuCategory, MenuCategoryId } from '../data/menu';
 
@@ -26,6 +27,8 @@ export function MenuFilter({
   onSelectDietary,
   itemCounts,
 }: MenuFilterProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="flex flex-col gap-4">
       {/* Category Pills */}
@@ -39,12 +42,13 @@ export function MenuFilter({
           const count = itemCounts[category.id] ?? 0;
 
           return (
-            <button
+            <motion.button
               key={category.id}
               type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
               aria-pressed={isActive}
               onClick={() => onSelectCategory(category.id)}
-              className={`inline-flex min-h-12 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-150 ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-150 ${
                 isActive
                   ? 'border-[#B7472A] bg-[#B7472A] text-[#FFFEFA] shadow-xs'
                   : 'border-[#E8DDD0] bg-[#FFFEFA] text-[#29211D] hover:border-[#B7472A]/60 hover:bg-[#FFF5E9]'
@@ -61,13 +65,13 @@ export function MenuFilter({
               >
                 {count}
               </span>
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
       {/* Dietary Quick Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E8DDD0] pt-3">
+      <div className="flex flex-col gap-2.5 border-t border-[#E8DDD0] pt-3 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="group"
           aria-label="Filter menu by dietary preference"

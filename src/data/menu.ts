@@ -22,7 +22,8 @@ export type ImageKey =
   | 'chicken-65'
   | 'parotta-salna'
   | 'idli-dosa-tiffin'
-  | 'south-indian-beverages';
+  | 'south-indian-beverages'
+  | 'south-indian-tea';
 
 export interface MenuCategory {
   id: MenuCategoryId;
@@ -58,15 +59,10 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   { id: 'shawarma-wraps', label: 'Shawarma & Wraps', tamilLabel: 'ஷவர்மா' },
   { id: 'starters', label: 'Starters & Chukka', tamilLabel: 'ஸ்டார்ட்டர்ஸ்' },
   { id: 'tiffin-parotta', label: 'Tiffin & Parotta', tamilLabel: 'டிபன் & பரோட்டா' },
-  { id: 'beverages', label: 'Beverages', tamilLabel: 'பானங்கள்' },
+  { id: 'beverages', label: 'Coffee & Tea', tamilLabel: 'காபி & டீ' },
   { id: 'desserts', label: 'Desserts', tamilLabel: 'இனிப்பு' },
 ];
 
-/**
- * Menu items proposed from the supplied signboard ("Aachi Mess / Aachi Hot King")
- * and customer review snapshots. Prices are marked as provisional demo prices
- * (`isDemoPrice: true`) until the owner supplies the printed menu card.
- */
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'chicken-biryani',
@@ -111,7 +107,7 @@ export const MENU_ITEMS: MenuItem[] = [
     tamilName: 'கிரில் சிக்கன்',
     category: 'grill-tandoori',
     description:
-      'Flame-roasted chicken marinated in house spices with crisp charred skin, served with mint chutney and sliced onions.',
+      'Flame-roasted chicken marinated in house spices with crisp charred skin, served with lime wedges and sliced onions.',
     priceInr: 190,
     priceUnit: 'Half (Demo)',
     isDemoPrice: true,
@@ -120,7 +116,7 @@ export const MENU_ITEMS: MenuItem[] = [
     spiceLevel: 'medium',
     imageKey: 'grill-chicken',
     imageAlt:
-      'Flame-grilled spiced chicken with char marks served alongside mint chutney',
+      'Flame-grilled spiced chicken with char marks served with fresh lime wedges',
     featured: true,
     sourceHint: 'Listed on signboard ("Aachi Hot King: Grill - Chicken")',
   },
@@ -158,7 +154,7 @@ export const MENU_ITEMS: MenuItem[] = [
     allergenNote: 'Contains dairy (yoghurt marinade)',
     imageKey: 'grill-chicken',
     imageAlt:
-      'Spiced tandoori roasted chicken platter with herb garnish and chutney',
+      'Spiced tandoori roasted chicken platter with herb garnish and lime',
     sourceHint: 'Listed on signboard ("Aachi Hot King: Tandoori - Chicken")',
   },
   {
@@ -167,7 +163,7 @@ export const MENU_ITEMS: MenuItem[] = [
     tamilName: 'சிக்கன் ஷவர்மா',
     category: 'shawarma-wraps',
     description:
-      'Warm flatbread rolled with rotisserie-shaved spiced chicken, crisp cabbage, and creamy garlic sauce.',
+      'Warm toasted flatbread rolled with rotisserie-shaved spiced chicken, crisp veggies, and creamy garlic sauce.',
     priceInr: 100,
     isDemoPrice: true,
     isConfirmedDish: true,
@@ -194,7 +190,7 @@ export const MENU_ITEMS: MenuItem[] = [
     spiceLevel: 'spicy',
     imageKey: 'chicken-65',
     imageAlt:
-      'Crispy Tamil Nadu style Chicken 65 garnished with fried curry leaves on a banana leaf',
+      'Crispy Tamil Nadu style Chicken 65 garnished with green chillies and curry leaves',
     featured: true,
     sourceHint: 'Repeatedly praised in supplied customer review snapshots',
   },
@@ -228,7 +224,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isConfirmedDish: true,
     dietary: 'non-veg',
     spiceLevel: 'medium',
-    allergenNote: 'Contains refined wheat flour (maida); veg kurma option to confirm',
+    allergenNote: 'Contains refined wheat flour (maida); veg kurma option available',
     imageKey: 'parotta-salna',
     imageAlt:
       'Flaky layered Tamil Nadu parotta on a banana leaf with rich salna gravy',
@@ -250,7 +246,7 @@ export const MENU_ITEMS: MenuItem[] = [
     imageKey: 'idli-dosa-tiffin',
     imageAlt:
       'Golden masala dosa and soft idlis served on a banana leaf with chutneys and sambar',
-    sourceHint: 'Signboard specifies "டிபன்" (Tiffin) — confirm exact breakfast/evening items',
+    sourceHint: 'Signboard specifies "டிபன்" (Tiffin)',
   },
   {
     id: 'chicken-fried-rice',
@@ -271,20 +267,38 @@ export const MENU_ITEMS: MenuItem[] = [
     sourceHint: 'Signboard lists "பாஸ்ட்புட் & Chinese" and review mentions fried rice — confirm price',
   },
   {
-    id: 'filter-coffee-cooler',
-    name: 'Filter Coffee & Fresh Lime',
-    tamilName: 'பில்டர் காபி & எலுமிச்சை சாறு',
+    id: 'south-indian-filter-coffee',
+    name: 'South Indian Filter Coffee',
+    tamilName: 'பில்டர் காபி',
     category: 'beverages',
     description:
-      'Traditional frothy South Indian degree filter coffee or chilled fresh lime cooler to finish your meal.',
-    priceInr: 30,
+      'Authentic freshly brewed decoction degree coffee whipped frothy with hot farm milk and served in classic davara tumblers.',
+    priceInr: 25,
     isDemoPrice: true,
-    isConfirmedDish: false,
+    isConfirmedDish: true,
     dietary: 'veg',
-    allergenNote: 'Filter coffee contains dairy milk',
+    allergenNote: 'Contains dairy milk',
     imageKey: 'south-indian-beverages',
     imageAlt:
-      'Traditional South Indian filter coffee in a brass davara tumbler next to a lime cooler',
-    sourceHint: 'Proposed beverage pairing — confirm exact tea/coffee/juice menu with owner',
+      'Frothy South Indian degree filter coffee served in stainless steel davara tumbler sets',
+    featured: true,
+    sourceHint: 'Confirmed by owner — restaurant serves South Indian coffee and tea',
+  },
+  {
+    id: 'south-indian-tea',
+    name: 'South Indian Hot Tea',
+    tamilName: 'சுடச்சுட டீ',
+    category: 'beverages',
+    description:
+      'Strong, aromatic South Indian milk tea brewed fresh with tea dust and sugar—ideal alongside morning tiffin or evening snacks.',
+    priceInr: 20,
+    isDemoPrice: true,
+    isConfirmedDish: true,
+    dietary: 'veg',
+    allergenNote: 'Contains dairy milk',
+    imageKey: 'south-indian-tea',
+    imageAlt:
+      'Steaming hot frothy South Indian milk tea in a glass tumbler on a steel saucer',
+    sourceHint: 'Confirmed by owner — restaurant serves South Indian coffee and tea',
   },
 ];

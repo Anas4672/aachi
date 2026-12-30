@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import type { ImageKey } from '../data/menu';
+import { ArrowDownRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import type { ImageKey, MenuCategoryId } from '../data/menu';
 import { IMAGE_ASSETS } from '../lib/images';
 import { SectionHeading } from './SectionHeading';
 
 interface GalleryEntry {
   imageKey: ImageKey;
+  categoryId: MenuCategoryId;
   title: string;
   tamilTitle: string;
   caption: string;
@@ -16,6 +17,7 @@ interface GalleryEntry {
 const GALLERY_ITEMS: GalleryEntry[] = [
   {
     imageKey: 'hero-biryani',
+    categoryId: 'biryani-rice',
     title: 'Chicken Biryani',
     tamilTitle: 'சிக்கன் பிரியாணி',
     caption: 'Aromatic spiced rice served with boiled egg, raita & salna',
@@ -23,6 +25,7 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'banana-leaf-meals',
+    categoryId: 'signature-meals',
     title: 'Traditional Banana Leaf Meals',
     tamilTitle: 'சைவ சாப்பாடு',
     caption: 'Steamed rice, sambar, kara kuzhambu, rasam, poriyal & curd',
@@ -30,6 +33,7 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'parotta-salna',
+    categoryId: 'tiffin-parotta',
     title: 'Parotta & Mutton Salna',
     tamilTitle: 'பரோட்டா & சால்னா',
     caption: 'Flaky layered parottas paired with spicy salna and pepper chukka',
@@ -37,6 +41,7 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'chicken-65',
+    categoryId: 'starters',
     title: 'Crispy Chicken 65',
     tamilTitle: 'சிக்கன் 65',
     caption: 'Fiery South Indian spiced chicken fried crisp with curry leaves',
@@ -44,6 +49,7 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'grill-chicken',
+    categoryId: 'grill-tandoori',
     title: 'Flame-Grilled Chicken',
     tamilTitle: 'கிரில் சிக்கன்',
     caption: 'Char-roasted chicken from our Aachi Hot King grill counter',
@@ -51,6 +57,7 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'chicken-tikka',
+    categoryId: 'grill-tandoori',
     title: 'Smoky Chicken Tikka',
     tamilTitle: 'சிக்கன் டிக்கா',
     caption: 'Tender spiced chicken chunks roasted over high heat',
@@ -58,6 +65,7 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'chicken-shawarma',
+    categoryId: 'shawarma-wraps',
     title: 'Chicken Shawarma Roll',
     tamilTitle: 'சிக்கன் ஷவர்மா',
     caption: 'Toasted wrap stuffed with spiced shredded chicken & garlic sauce',
@@ -65,6 +73,7 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'idli-dosa-tiffin',
+    categoryId: 'tiffin-parotta',
     title: 'Idli & Masala Dosa Tiffin',
     tamilTitle: 'இட்லி & தோசை',
     caption: 'Golden crispy dosa and soft idlis with three chutneys & sambar',
@@ -72,14 +81,27 @@ const GALLERY_ITEMS: GalleryEntry[] = [
   },
   {
     imageKey: 'south-indian-beverages',
+    categoryId: 'beverages',
     title: 'South Indian Filter Coffee',
     tamilTitle: 'பில்டர் காபி',
     caption: 'Traditional frothy degree coffee served in steel davara tumblers',
     alt: 'Frothy South Indian filter coffee in stainless steel davara tumbler sets',
   },
+  {
+    imageKey: 'south-indian-tea',
+    categoryId: 'beverages',
+    title: 'South Indian Hot Tea',
+    tamilTitle: 'சுடச்சுட டீ',
+    caption: 'Freshly brewed aromatic milk tea served piping hot',
+    alt: 'Hot frothy South Indian milk tea in a classic glass tumbler on a steel saucer',
+  },
 ];
 
-export function Gallery() {
+interface GalleryProps {
+  onOpenMenuCategory: (category: MenuCategoryId) => void;
+}
+
+export function Gallery({ onOpenMenuCategory }: GalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -91,11 +113,10 @@ export function Gallery() {
     if (!effectiveAutoPlay) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % GALLERY_ITEMS.length);
-    }, 3800);
+    }, 2500);
     return () => window.clearInterval(timer);
   }, [effectiveAutoPlay]);
 
-  // Keep the thumbnail filmstrip synced when activeIndex advances
   useEffect(() => {
     const container = trackRef.current;
     if (!container) return;
@@ -127,16 +148,18 @@ export function Gallery() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
+            headingId="gallery-heading"
             eyebrow="Interactive Showcase"
             tamilEyebrow="சுவை காட்சிகள்"
             title="Full-Frame Food Showcase"
-            description="Swipe, slide, or let our kitchen showcase glide through every dish—from banana-leaf meals and tiffin to parotta, biryani, and Aachi Hot King grill specials."
+            description="Swipe, slide, or let our kitchen showcase glide through every dish—from banana-leaf meals and tiffin to parotta, biryani, grill specials, coffee, and tea."
           />
 
           {/* Slider Controls */}
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <button
+            <motion.button
               type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
               onClick={() => setIsAutoPlaying((prev) => !prev)}
               aria-pressed={effectiveAutoPlay}
               aria-label={effectiveAutoPlay ? 'Pause slideshow' : 'Play slideshow'}
@@ -153,28 +176,30 @@ export function Gallery() {
                   <span>Play</span>
                 </>
               )}
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
               onClick={goPrev}
               aria-label="Previous dish photo"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8DDD0] bg-[#FFFEFA] text-[#29211D] transition-colors hover:border-[#B7472A] hover:bg-[#FFF5E9]"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
               onClick={goNext}
               aria-label="Next dish photo"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8DDD0] bg-[#FFFEFA] text-[#29211D] transition-colors hover:border-[#B7472A] hover:bg-[#FFF5E9]"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+            </motion.button>
           </div>
         </div>
 
-        {/* Main Full-Frame Slidable Viewport (Edge-to-Edge Photos, No Inner Boxes) */}
+        {/* Main Full-Frame Slidable Viewport */}
         <div
           className="relative mt-8 overflow-hidden rounded-3xl bg-[#1E1512] shadow-lg"
           onMouseEnter={() => setIsAutoPlaying(false)}
@@ -183,15 +208,15 @@ export function Gallery() {
           <motion.div
             animate={{ x: `-${activeIndex * 100}%` }}
             transition={{
-              duration: shouldReduceMotion ? 0 : 0.55,
+              duration: shouldReduceMotion ? 0 : 0.38,
               ease: [0.22, 1, 0.36, 1],
             }}
             drag={shouldReduceMotion ? false : 'x'}
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.18}
             onDragEnd={(_event, info) => {
-              if (info.offset.x < -50) goNext();
-              else if (info.offset.x > 50) goPrev();
+              if (info.offset.x < -40) goNext();
+              else if (info.offset.x > 40) goPrev();
             }}
             className="flex cursor-grab active:cursor-grabbing"
           >
@@ -220,13 +245,12 @@ export function Gallery() {
                     />
                   </picture>
 
-                  {/* Full-frame caption gradient */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#1A120E]/88 via-[#1A120E]/45 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#1A120E]/92 via-[#1A120E]/50 to-transparent"
                   />
 
-                  <figcaption className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5 text-[#FFFEFA] sm:flex-row sm:items-end sm:justify-between sm:p-8">
+                  <figcaption className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 text-[#FFFEFA] sm:flex-row sm:items-end sm:justify-between sm:p-8">
                     <div>
                       <span
                         lang="ta"
@@ -242,9 +266,19 @@ export function Gallery() {
                       </p>
                     </div>
 
-                    <span className="self-start rounded-full bg-[#FFFEFA]/15 px-3 py-1 text-xs font-semibold text-[#FFFEFA] backdrop-blur-xs sm:self-auto">
-                      {activeIndex + 1} / {GALLERY_ITEMS.length}
-                    </span>
+                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                      <button
+                        type="button"
+                        onClick={() => onOpenMenuCategory(entry.categoryId)}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#B7472A] px-4 py-1.5 text-xs font-semibold text-[#FFFEFA] shadow-xs transition-colors hover:bg-[#97371E]"
+                      >
+                        <span>View in Menu</span>
+                        <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <span className="rounded-full bg-[#FFFEFA]/15 px-3 py-1.5 text-xs font-semibold text-[#FFFEFA] backdrop-blur-xs">
+                        {activeIndex + 1} / {GALLERY_ITEMS.length}
+                      </span>
+                    </div>
                   </figcaption>
                 </figure>
               );
@@ -252,7 +286,7 @@ export function Gallery() {
           </motion.div>
         </div>
 
-        {/* Slidable Horizontal Filmstrip Thumbnails (Full-Frame Previews) */}
+        {/* Slidable Horizontal Filmstrip Thumbnails */}
         <div
           ref={trackRef}
           aria-label="Choose a dish photo"
