@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the Sitemap URL once your final custom domain or Vercel URL is live.
+Sitemap: https://your-domain.example.com/sitemap.xml

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-white: #FFFEFA;
+  --color-soft-cream: #FFF5E9;
+  --color-terracotta: #B7472A;
+  --color-terracotta-dark: #97371E;
+  --color-saffron: #E7A33E;
+  --color-espresso: #29211D;
+  --color-warm-grey: #5C514B;
+  --color-warm-beige: #E8DDD0;
+  --color-leaf-green: #1F7A4C;
+
+  --font-display: "Fraunces Variable", "Fraunces", "Noto Sans Tamil", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Plus Jakarta Sans Variable", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  background-color: #FFFEFA;
+  color: #29211D;
+}
+
+html {
+  background-color: #FFFEFA;
+  color: #29211D;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFFEFA;
+  color: #29211D;
+  overflow-x: clip;
+}
+
+/* Subtle traditional kolam-inspired border motif */
+.kolam-divider {
+  background-image: radial-gradient(circle, #B7472A 1.25px, transparent 1.25px),
+    radial-gradient(circle, #E7A33E 1.25px, transparent 1.25px);
+  background-size: 20px 10px;
+  background-position: 0 0, 10px 5px;
+  height: 10px;
+  opacity: 0.35;
+}
+
+/* Respect reduced motion across CSS smooth scroll & transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 3px solid #B7472A;
+  outline-offset: 2px;
+}
