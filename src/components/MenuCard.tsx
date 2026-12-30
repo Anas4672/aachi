@@ -33,19 +33,19 @@ export function MenuCard({ item }: MenuCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 6 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8DDD0] bg-[#FFFEFA] shadow-2xs transition-shadow duration-200 hover:shadow-md"
+      className="group flex h-full flex-col"
     >
-      {/* Food Photo */}
-      <div className="relative">
+      {/* Full-Frame Unboxed Photo */}
+      <div className="relative overflow-hidden rounded-2xl shadow-sm">
         <OptimizedImage
           imageKey={item.imageKey}
           alt={item.imageAlt}
-          imgClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+          imgClassName="transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
 
         {/* Dietary Label (Shape + Text, never colour alone) */}
-        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#E8DDD0] bg-[#FFFEFA]/95 px-2.5 py-1 text-xs font-semibold text-[#29211D] shadow-xs">
+        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#FFFEFA]/92 px-2.5 py-1 text-xs font-semibold text-[#29211D] shadow-xs backdrop-blur-xs">
           <span
             aria-hidden="true"
             className={`flex h-3.5 w-3.5 items-center justify-center rounded-xs border ${
@@ -62,14 +62,14 @@ export function MenuCard({ item }: MenuCardProps) {
         </div>
 
         {!item.isConfirmedDish && (
-          <span className="absolute top-3 right-3 rounded-full bg-[#FFF5E9]/95 px-2.5 py-1 text-[11px] font-semibold text-[#5C514B] border border-[#E8DDD0]">
+          <span className="absolute top-3 right-3 rounded-full bg-[#FFFEFA]/92 px-2.5 py-1 text-[11px] font-semibold text-[#5C514B] backdrop-blur-xs">
             Suggested Item
           </span>
         )}
       </div>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      {/* Clean Editorial Content Below Image (No Heavy Box Wrapper) */}
+      <div className="flex flex-1 flex-col pt-3.5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-semibold leading-snug text-[#29211D]">
@@ -95,15 +95,15 @@ export function MenuCard({ item }: MenuCardProps) {
           </div>
         </div>
 
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#5C514B]">
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5C514B]">
           {item.description}
         </p>
 
-        {/* Spice & Allergen Metadata */}
-        {(item.spiceLevel || item.allergenNote) && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#5C514B]">
+        {/* Spice, Allergen & Direct WhatsApp Action */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8DDD0] pt-3">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#5C514B]">
             {item.spiceLevel && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#FFF5E9] px-2 py-1 font-medium text-[#29211D]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF5E9] px-2.5 py-1 font-medium text-[#29211D]">
                 <Flame
                   className={`h-3.5 w-3.5 ${
                     item.spiceLevel === 'spicy'
@@ -116,23 +116,20 @@ export function MenuCard({ item }: MenuCardProps) {
               </span>
             )}
             {item.allergenNote && (
-              <span className="rounded-md border border-[#E8DDD0] px-2 py-1 text-[11px] text-[#5C514B]">
-                {item.allergenNote}
+              <span className="text-[11px] text-[#5C514B]">
+                · {item.allergenNote}
               </span>
             )}
           </div>
-        )}
 
-        {/* WhatsApp Inquiry Action */}
-        <div className="mt-4 border-t border-[#E8DDD0] pt-3">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#E8DDD0] bg-[#FFF5E9] px-3.5 py-2 text-sm font-semibold text-[#29211D] transition-colors duration-150 hover:border-[#B7472A] hover:bg-[#B7472A] hover:text-[#FFFEFA]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#FFF5E9] px-3.5 py-1.5 text-xs font-semibold text-[#B7472A] transition-colors duration-150 hover:bg-[#B7472A] hover:text-[#FFFEFA]"
           >
-            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Ask / Order via WhatsApp</span>
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>WhatsApp</span>
           </a>
         </div>
       </div>
