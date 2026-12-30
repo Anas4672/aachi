@@ -9,8 +9,8 @@ export function HalalBadge({
 }: HalalBadgeProps) {
   const surfaceClass =
     variant === 'solid'
-      ? 'border-[#1F7A4C]/35 bg-[#FFFEFA] text-[#1F7A4C] shadow-xs'
-      : 'border-[#1F7A4C]/30 bg-[#1F7A4C]/10 text-[#1F7A4C]';
+      ? 'border-[#15633B]/35 bg-[#FFFEFA] text-[#15633B] shadow-xs'
+      : 'border-[#15633B]/30 bg-[#EAF5EE] text-[#15633B]';
 
   return (
     <span
@@ -20,7 +20,7 @@ export function HalalBadge({
     >
       <span
         aria-hidden="true"
-        className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1F7A4C] text-[10px] font-bold text-[#FFFEFA]"
+        className="flex h-5 w-5 items-center justify-center rounded-full bg-[#15633B] text-[10px] font-bold text-[#FFFEFA]"
       >
         حلال
       </span>

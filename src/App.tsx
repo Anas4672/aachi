@@ -1,5 +1,12 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import type { MenuCategoryId } from './data/menu';
 import { Navbar } from './components/Navbar';
@@ -7,12 +14,21 @@ import { Hero } from './components/Hero';
 import { TrustBadges } from './components/TrustBadges';
 import { MenuHighlights } from './components/MenuHighlights';
 import type { DietaryFilter } from './components/MenuFilter';
-import { AboutHeritage } from './components/AboutHeritage';
-import { Gallery } from './components/Gallery';
-import { Reviews } from './components/Reviews';
-import { LocationContact } from './components/LocationContact';
 import { Footer } from './components/Footer';
 import { MobileActionBar } from './components/MobileActionBar';
+
+const AboutHeritage = lazy(() =>
+  import('./components/AboutHeritage').then((m) => ({ default: m.AboutHeritage })),
+);
+const Gallery = lazy(() =>
+  import('./components/Gallery').then((m) => ({ default: m.Gallery })),
+);
+const Reviews = lazy(() =>
+  import('./components/Reviews').then((m) => ({ default: m.Reviews })),
+);
+const LocationContact = lazy(() =>
+  import('./components/LocationContact').then((m) => ({ default: m.LocationContact })),
+);
 
 function ScrollProgressAndTopButton() {
   const { scrollYProgress, scrollY } = useScroll();
@@ -109,10 +125,12 @@ export function App() {
             dietaryFilter={dietaryFilter}
             onSelectDietary={setDietaryFilter}
           />
-          <AboutHeritage />
-          <Gallery onOpenMenuCategory={handleOpenMenuCategory} />
-          <Reviews />
-          <LocationContact />
+          <Suspense fallback={<div className="h-96 bg-[#FFFEFA]" aria-hidden="true" />}>
+            <AboutHeritage />
+            <Gallery onOpenMenuCategory={handleOpenMenuCategory} />
+            <Reviews />
+            <LocationContact />
+          </Suspense>
         </main>
 
         <Footer />

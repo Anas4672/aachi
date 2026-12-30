@@ -59,7 +59,7 @@ export function MenuFilter({
               <span
                 className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
                   isActive
-                    ? 'bg-[#FFFEFA]/20 text-[#FFFEFA]'
+                    ? 'bg-[#FFFEFA] text-[#97371E]'
                     : 'bg-[#FFF5E9] text-[#5C514B]'
                 }`}
               >

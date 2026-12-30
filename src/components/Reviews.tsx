@@ -27,7 +27,11 @@ export function Reviews() {
                 <span className="font-display text-2xl font-bold text-[#29211D]">
                   {listingSummary.averageRating.toFixed(1)}
                 </span>
-                <div className="flex items-center gap-0.5 text-[#E7A33E]" aria-label={`${listingSummary.averageRating} out of 5 stars`}>
+                <div
+                  role="img"
+                  className="flex items-center gap-0.5 text-[#E7A33E]"
+                  aria-label={`${listingSummary.averageRating} out of 5 stars`}
+                >
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <Star
                       key={idx}
@@ -74,6 +78,7 @@ export function Reviews() {
                     </div>
 
                     <div
+                      role="img"
                       className="flex items-center gap-0.5 text-[#E7A33E]"
                       aria-label={`${review.rating} out of 5 stars`}
                     >

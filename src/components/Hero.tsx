@@ -23,8 +23,10 @@ interface HeroSlide {
   id: string;
   label: string;
   categoryId: MenuCategoryId;
-  webpSrc: string;
+  webpSrcSet: string;
   jpgSrc: string;
+  width: number;
+  height: number;
   alt: string;
 }
 
@@ -33,48 +35,60 @@ const HERO_SLIDES: HeroSlide[] = [
     id: 'biryani',
     label: 'Chicken Biryani',
     categoryId: 'biryani-rice',
-    webpSrc: '/images/hero-biryani.webp',
+    webpSrcSet: '/images/hero-biryani-800.webp 800w, /images/hero-biryani.webp 1280w',
     jpgSrc: '/images/hero-biryani.jpg',
+    width: 1280,
+    height: 720,
     alt: 'Steaming South Indian chicken biryani served in a brass handi with boiled egg, raita, and salna on a banana leaf',
   },
   {
     id: 'parotta',
     label: 'Parotta & Salna',
     categoryId: 'tiffin-parotta',
-    webpSrc: '/images/parotta-salna.webp',
+    webpSrcSet: '/images/parotta-salna-800.webp 800w, /images/parotta-salna.webp 1080w',
     jpgSrc: '/images/parotta-salna.jpg',
+    width: 1080,
+    height: 810,
     alt: 'Flaky layered Tamil Nadu parotta served on a banana leaf with spicy mutton salna and pepper chukka',
   },
   {
     id: 'meals',
     label: 'Banana Leaf Meals',
     categoryId: 'signature-meals',
-    webpSrc: '/images/banana-leaf-meals.webp',
+    webpSrcSet: '/images/banana-leaf-meals-800.webp 800w, /images/banana-leaf-meals.webp 1080w',
     jpgSrc: '/images/banana-leaf-meals.jpg',
+    width: 1080,
+    height: 810,
     alt: 'Traditional Tamil Nadu banana-leaf meals served with sambar, kara kuzhambu, rasam, and poriyal',
   },
   {
     id: 'chicken-65',
     label: 'Crispy Chicken 65',
     categoryId: 'starters',
-    webpSrc: '/images/chicken-65.webp',
+    webpSrcSet: '/images/chicken-65-800.webp 800w, /images/chicken-65.webp 1080w',
     jpgSrc: '/images/chicken-65.jpg',
+    width: 1080,
+    height: 810,
     alt: 'Crispy deep-red Tamil Nadu style Chicken 65 garnished with curry leaves and green chillies',
   },
   {
     id: 'grill-chicken',
     label: 'Grill & Tikka',
     categoryId: 'grill-tandoori',
-    webpSrc: '/images/chicken-tikka.webp',
+    webpSrcSet: '/images/chicken-tikka-800.webp 800w, /images/chicken-tikka.webp 1080w',
     jpgSrc: '/images/chicken-tikka.jpg',
+    width: 1080,
+    height: 810,
     alt: 'Smoky roasted chicken tikka pieces garnished with fresh coriander and lemon wedges',
   },
   {
     id: 'idli-dosa',
     label: 'Idli & Masala Dosa',
     categoryId: 'tiffin-parotta',
-    webpSrc: '/images/idli-dosa-tiffin.webp',
+    webpSrcSet: '/images/idli-dosa-tiffin-800.webp 800w, /images/idli-dosa-tiffin.webp 1080w',
     jpgSrc: '/images/idli-dosa-tiffin.jpg',
+    width: 1080,
+    height: 810,
     alt: 'Golden crispy masala dosa and soft steamed idlis on a banana leaf with chutneys and sambar',
   },
 ];
@@ -135,12 +149,12 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
             transition={{ duration: 0.6, ease: 'easeInOut' }}
             className="absolute inset-0 block h-full w-full"
           >
-            <source srcSet={activeSlide.webpSrc} type="image/webp" sizes="100vw" />
+            <source srcSet={activeSlide.webpSrcSet} type="image/webp" sizes="100vw" />
             <img
               src={activeSlide.jpgSrc}
               alt={activeSlide.alt}
-              width={1408}
-              height={792}
+              width={activeSlide.width}
+              height={activeSlide.height}
               loading="eager"
               decoding="sync"
               fetchPriority="high"
@@ -261,8 +275,8 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
           </dl>
 
           <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
-            {/* Slide Progress Dots */}
-            <div className="flex items-center gap-1.5" role="group" aria-label="Hero dish slides">
+            {/* Slide Progress Dots (min 24x24 touch target for WCAG 2.2 AA) */}
+            <div className="flex items-center gap-1" role="group" aria-label="Hero dish slides">
               {HERO_SLIDES.map((slide, idx) => {
                 const active = idx === slideIndex;
                 return (
@@ -272,10 +286,15 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
                     onClick={() => setSlideIndex(idx)}
                     aria-label={`Show ${slide.label}`}
                     aria-pressed={active}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      active ? 'w-6 bg-[#E7A33E]' : 'w-2 bg-[#FFFEFA]/40 hover:bg-[#FFFEFA]/70'
-                    }`}
-                  />
+                    className="inline-flex min-h-7 min-w-7 items-center justify-center rounded-full focus-visible:outline-2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        active ? 'w-6 bg-[#E7A33E]' : 'w-2 bg-[#FFFEFA]/45 hover:bg-[#FFFEFA]/75'
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>

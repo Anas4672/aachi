@@ -30,15 +30,15 @@ export function AboutHeritage() {
             className="block h-full w-full"
           >
             <source
-              srcSet="/images/banana-leaf-meals.webp"
+              srcSet="/images/banana-leaf-meals-800.webp 800w, /images/banana-leaf-meals.webp 1080w"
               type="image/webp"
-              sizes="(max-width: 1024px) 100vw, 1152px"
+              sizes="(max-width: 768px) 94vw, 1080px"
             />
             <img
               src="/images/banana-leaf-meals.jpg"
               alt="Traditional Tamil Nadu vegetarian meals served on a fresh green banana leaf with sambar, kuzhambu, rasam, and poriyal"
-              width={1200}
-              height={900}
+              width={1080}
+              height={810}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover"

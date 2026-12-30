@@ -205,9 +205,13 @@ export function Gallery({ onOpenMenuCategory }: GalleryProps) {
                 >
                   <picture className="block h-full w-full">
                     <source
-                      srcSet={asset.webpSrc}
+                      srcSet={
+                        asset.webp480 && asset.webp800
+                          ? `${asset.webp480} 480w, ${asset.webp800} 800w, ${asset.webpSrc} ${asset.width}w`
+                          : asset.webpSrc
+                      }
                       type="image/webp"
-                      sizes="(max-width: 1024px) 100vw, 1152px"
+                      sizes="(max-width: 640px) 94vw, (max-width: 1024px) 92vw, 1080px"
                     />
                     <img
                       src={asset.fallbackSrc}
@@ -286,7 +290,7 @@ export function Gallery({ onOpenMenuCategory }: GalleryProps) {
                 }`}
               >
                 <picture className="block h-full w-full">
-                  <source srcSet={asset.webpSrc} type="image/webp" />
+                  <source srcSet={asset.webp480 ?? asset.webpSrc} type="image/webp" />
                   <img
                     src={asset.fallbackSrc}
                     alt=""
