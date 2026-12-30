@@ -47,14 +47,6 @@ export const IMAGE_ASSETS: Record<ExtendedImageKey, ImageAssetMeta> = {
     aspectClass: 'aspect-[4/3]',
     label: 'Chicken Tikka',
   },
-  'chicken-shawarma': {
-    webpSrc: '/images/chicken-shawarma.webp',
-    fallbackSrc: '/images/chicken-shawarma.jpg',
-    width: 1200,
-    height: 900,
-    aspectClass: 'aspect-[4/3]',
-    label: 'Chicken Shawarma',
-  },
   'chicken-65': {
     webpSrc: '/images/chicken-65.webp',
     fallbackSrc: '/images/chicken-65.jpg',
@@ -78,22 +70,6 @@ export const IMAGE_ASSETS: Record<ExtendedImageKey, ImageAssetMeta> = {
     height: 900,
     aspectClass: 'aspect-[4/3]',
     label: 'Idli & Masala Dosa',
-  },
-  'south-indian-beverages': {
-    webpSrc: '/images/south-indian-beverages.webp',
-    fallbackSrc: '/images/south-indian-beverages.jpg',
-    width: 1200,
-    height: 900,
-    aspectClass: 'aspect-[4/3]',
-    label: 'South Indian Filter Coffee',
-  },
-  'south-indian-tea': {
-    webpSrc: '/images/south-indian-tea.webp',
-    fallbackSrc: '/images/south-indian-tea.jpg',
-    width: 1200,
-    height: 900,
-    aspectClass: 'aspect-[4/3]',
-    label: 'South Indian Hot Tea',
   },
   'murugan-logo': {
     webpSrc: '/images/murugan-logo.webp',

@@ -64,36 +64,12 @@ const GALLERY_ITEMS: GalleryEntry[] = [
     alt: 'Roasted spiced chicken tikka garnished with coriander and lemon wedges',
   },
   {
-    imageKey: 'chicken-shawarma',
-    categoryId: 'shawarma-wraps',
-    title: 'Chicken Shawarma Roll',
-    tamilTitle: 'சிக்கன் ஷவர்மா',
-    caption: 'Toasted wrap stuffed with spiced shredded chicken & garlic sauce',
-    alt: 'Halved toasted chicken shawarma wrap showing spiced shredded chicken filling',
-  },
-  {
     imageKey: 'idli-dosa-tiffin',
     categoryId: 'tiffin-parotta',
     title: 'Idli & Masala Dosa Tiffin',
     tamilTitle: 'இட்லி & தோசை',
     caption: 'Golden crispy dosa and soft idlis with three chutneys & sambar',
     alt: 'Golden masala dosa and soft steamed idlis on a banana leaf with chutneys and sambar',
-  },
-  {
-    imageKey: 'south-indian-beverages',
-    categoryId: 'beverages',
-    title: 'South Indian Filter Coffee',
-    tamilTitle: 'பில்டர் காபி',
-    caption: 'Traditional frothy degree coffee served in steel davara tumblers',
-    alt: 'Frothy South Indian filter coffee in stainless steel davara tumbler sets',
-  },
-  {
-    imageKey: 'south-indian-tea',
-    categoryId: 'beverages',
-    title: 'South Indian Hot Tea',
-    tamilTitle: 'சுடச்சுட டீ',
-    caption: 'Freshly brewed aromatic milk tea served piping hot',
-    alt: 'Hot frothy South Indian milk tea in a classic glass tumbler on a steel saucer',
   },
 ];
 
@@ -152,7 +128,7 @@ export function Gallery({ onOpenMenuCategory }: GalleryProps) {
             eyebrow="Interactive Showcase"
             tamilEyebrow="சுவை காட்சிகள்"
             title="Full-Frame Food Showcase"
-            description="Swipe, slide, or let our kitchen showcase glide through every dish—from banana-leaf meals and tiffin to parotta, biryani, grill specials, coffee, and tea."
+            description="Swipe, slide, or let our kitchen showcase glide through every dish—from banana-leaf meals and tiffin to parotta, biryani, and Aachi Hot King grill specials."
           />
 
           {/* Slider Controls */}
@@ -286,11 +262,11 @@ export function Gallery({ onOpenMenuCategory }: GalleryProps) {
           </motion.div>
         </div>
 
-        {/* Slidable Horizontal Filmstrip Thumbnails */}
+        {/* Centered Slidable Horizontal Filmstrip Thumbnails */}
         <div
           ref={trackRef}
           aria-label="Choose a dish photo"
-          className="mt-4 flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory"
+          className="mt-4 flex gap-3 overflow-x-auto px-1 pb-2 snap-x snap-mandatory lg:justify-center"
         >
           {GALLERY_ITEMS.map((entry, idx) => {
             const asset = IMAGE_ASSETS[entry.imageKey];

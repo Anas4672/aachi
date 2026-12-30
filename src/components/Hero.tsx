@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -53,6 +53,30 @@ const HERO_SLIDES: HeroSlide[] = [
     jpgSrc: '/images/banana-leaf-meals.jpg',
     alt: 'Traditional Tamil Nadu banana-leaf meals served with sambar, kara kuzhambu, rasam, and poriyal',
   },
+  {
+    id: 'chicken-65',
+    label: 'Crispy Chicken 65',
+    categoryId: 'starters',
+    webpSrc: '/images/chicken-65.webp',
+    jpgSrc: '/images/chicken-65.jpg',
+    alt: 'Crispy deep-red Tamil Nadu style Chicken 65 garnished with curry leaves and green chillies',
+  },
+  {
+    id: 'grill-chicken',
+    label: 'Grill & Tikka',
+    categoryId: 'grill-tandoori',
+    webpSrc: '/images/chicken-tikka.webp',
+    jpgSrc: '/images/chicken-tikka.jpg',
+    alt: 'Smoky roasted chicken tikka pieces garnished with fresh coriander and lemon wedges',
+  },
+  {
+    id: 'idli-dosa',
+    label: 'Idli & Masala Dosa',
+    categoryId: 'tiffin-parotta',
+    webpSrc: '/images/idli-dosa-tiffin.webp',
+    jpgSrc: '/images/idli-dosa-tiffin.jpg',
+    alt: 'Golden crispy masala dosa and soft steamed idlis on a banana leaf with chutneys and sambar',
+  },
 ];
 
 interface HeroProps {
@@ -61,6 +85,7 @@ interface HeroProps {
 
 export function Hero({ onOpenMenuCategory }: HeroProps) {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -71,6 +96,14 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
+
+  useEffect(() => {
+    if (isPaused || shouldReduceMotion) return;
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [isPaused, shouldReduceMotion]);
 
   const activeSlide = HERO_SLIDES[slideIndex];
 
@@ -84,21 +117,23 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
       ref={heroRef}
       id="home"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[540px] w-full items-end overflow-hidden bg-[#1D1512] py-10 sm:min-h-[76vh] sm:items-center sm:py-16 lg:min-h-[82vh]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative flex min-h-[560px] w-full items-end overflow-hidden bg-[#1D1512] py-12 sm:min-h-[78vh] sm:items-center sm:py-16 lg:min-h-[84vh]"
     >
-      {/* Full-Bleed Scroll-Reactive Food Background */}
+      {/* Full-Bleed Auto-Scrolling & Scroll-Reactive Food Background */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: bgY, scale: bgScale }}
         className="pointer-events-none absolute inset-0"
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="sync">
           <motion.picture
             key={activeSlide.id}
-            initial={{ opacity: 0.35 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0.35 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="block h-full w-full"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: 'easeInOut' }}
+            className="absolute inset-0 block h-full w-full"
           >
             <source srcSet={activeSlide.webpSrc} type="image/webp" sizes="100vw" />
             <img
@@ -117,7 +152,7 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
         {/* Rich editorial contrast scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1A120E]/92 via-[#1A120E]/60 to-[#1A120E]/35"
+          className="absolute inset-0 bg-gradient-to-t from-[#1A120E]/92 via-[#1A120E]/58 to-[#1A120E]/35"
         />
       </motion.div>
 
@@ -205,7 +240,7 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Full-Width Aligned Attribute Row + Clickable Dish Switcher */}
+        {/* Full-Width Aligned Attribute Row + Auto-Scrolling Dish Switcher */}
         <div className="mt-8 flex w-full flex-col gap-4 border-t border-[#FFFEFA]/20 pt-5 md:flex-row md:items-center md:justify-between">
           <dl className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#FFF5E9]/90 sm:text-sm">
             <div className="inline-flex items-center gap-1.5">
@@ -225,33 +260,54 @@ export function Hero({ onOpenMenuCategory }: HeroProps) {
             </div>
           </dl>
 
-          {/* Interactive Dish Backdrop Switcher (Clicking Dish Label Opens It in Menu) */}
-          <div className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#FFFEFA]/25 bg-[#1A120E]/70 p-1 backdrop-blur-sm md:self-auto">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous featured dish"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FFFEFA] transition-colors hover:bg-[#FFFEFA]/15"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenMenuCategory(activeSlide.categoryId)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-[#FFF5E9] transition-colors hover:bg-[#B7472A] hover:text-[#FFFEFA]"
-              title={`Open ${activeSlide.label} in menu`}
-            >
-              <span>{activeSlide.label}</span>
-              <ArrowDownRight className="h-3.5 w-3.5 text-[#E7A33E]" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next featured dish"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FFFEFA] transition-colors hover:bg-[#FFFEFA]/15"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+            {/* Slide Progress Dots */}
+            <div className="flex items-center gap-1.5" role="group" aria-label="Hero dish slides">
+              {HERO_SLIDES.map((slide, idx) => {
+                const active = idx === slideIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Show ${slide.label}`}
+                    aria-pressed={active}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      active ? 'w-6 bg-[#E7A33E]' : 'w-2 bg-[#FFFEFA]/40 hover:bg-[#FFFEFA]/70'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            {/* Interactive Dish Switcher */}
+            <div className="inline-flex items-center gap-1 rounded-full border border-[#FFFEFA]/25 bg-[#1A120E]/75 p-1 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous featured dish"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FFFEFA] transition-colors hover:bg-[#FFFEFA]/15"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenMenuCategory(activeSlide.categoryId)}
+                className="inline-flex min-h-9 min-w-36 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold text-[#FFF5E9] transition-colors hover:bg-[#B7472A] hover:text-[#FFFEFA]"
+                title={`Open ${activeSlide.label} in menu`}
+              >
+                <span>{activeSlide.label}</span>
+                <ArrowDownRight className="h-3.5 w-3.5 shrink-0 text-[#E7A33E]" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next featured dish"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#FFFEFA] transition-colors hover:bg-[#FFFEFA]/15"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -34,7 +34,7 @@ export function LocationContact() {
           eyebrow="Visit & Order"
           tamilEyebrow="முகவரி & தொடர்பு"
           title="Find Us on Salem Main Road, Chinnasalem"
-          description="Drop in for dine-in meals, tiffin, coffee, tea, or evening grill specials, or reach out directly by phone or WhatsApp before your visit."
+          description="Drop in for dine-in meals, tiffin, parotta, or evening grill specials, or reach out directly by phone or WhatsApp before your visit."
         />
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">

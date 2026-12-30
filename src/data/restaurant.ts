@@ -221,7 +221,7 @@ export const restaurant: RestaurantConfig = {
     eyebrow: 'Salem Main Road, Chinnasalem · ஆச்சி மெஸ் A/c',
     headline: 'Authentic Flavours. Timeless Tamil Tradition.',
     description:
-      'From morning tiffin and hearty banana-leaf meals to smoky grill chicken, shawarma, and aromatic biryani—freshly served on Salem Main Road, Chinnasalem.',
+      'From morning tiffin and hearty banana-leaf meals to flaky parotta, smoky grill chicken, and aromatic biryani—freshly served on Salem Main Road, Chinnasalem.',
     primaryCtaLabel: 'Explore Menu',
     secondaryCtaLabel: 'Get Directions',
   },
@@ -229,7 +229,7 @@ export const restaurant: RestaurantConfig = {
     title: 'Rooted in Tamil Nadu Hospitality',
     subtitle: 'Our Story (Draft Copy — Awaiting Owner Details)',
     paragraphs: [
-      'Positioned along Salem Main Road in Chinnasalem, Aachi Mess brings together the comfort of a traditional Tamil Nadu mess—warm steamed meals, rich kulambu, flaky parotta, and tiffin favourites—alongside freshly grilled chicken, tikka, tandoori, and shawarma from our Aachi Hot King counter.',
+      'Positioned along Salem Main Road in Chinnasalem, Aachi Mess brings together the comfort of a traditional Tamil Nadu mess—warm steamed meals, rich kulambu, flaky parotta, and tiffin favourites—alongside freshly grilled chicken, tikka, and tandoori from our Aachi Hot King counter.',
       'This story section is prepared as draft copy for the owner to review. Before going live, we will update it with the restaurant’s authentic founding story, kitchen specialties, and family hospitality values.',
     ],
     cateringTamilNotice:
@@ -244,6 +244,6 @@ export const restaurant: RestaurantConfig = {
     title:
       'Aachi Mess (Veg & Non-Veg) | South Indian Meals, Biryani & Grill in Chinnasalem',
     description:
-      'Visit Aachi Mess on Salem Main Road, Chinnasalem for authentic Tamil Nadu meals, tiffin, chicken biryani, Chicken 65, parotta, grill chicken, tikka, and shawarma.',
+      'Visit Aachi Mess on Salem Main Road, Chinnasalem for authentic Tamil Nadu meals, tiffin, chicken biryani, Chicken 65, parotta, grill chicken, and tikka.',
   },
 };

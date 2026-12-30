@@ -34,9 +34,7 @@ export function MenuHighlights({
       'signature-meals': 0,
       'biryani-rice': 0,
       'grill-tandoori': 0,
-      'shawarma-wraps': 0,
       'tiffin-parotta': 0,
-      beverages: 0,
       desserts: 0,
     };
 
@@ -80,8 +78,8 @@ export function MenuHighlights({
             headingId="menu-heading"
             eyebrow="Our Menu"
             tamilEyebrow="நமது உணவு வகைகள்"
-            title="Fresh Tamil Nadu Meals, Biryani, Grill & Coffee"
-            description="Explore dishes featured on the Aachi Mess & Aachi Hot King signboard along with South Indian filter coffee and tea. Final prices are confirmed directly via phone or WhatsApp."
+            title="Fresh Tamil Nadu Meals, Biryani, Parotta & Grill"
+            description="Explore dishes featured on the Aachi Mess & Aachi Hot King signboard along with local favourites. Final prices are confirmed directly via phone or WhatsApp."
           />
 
           <motion.a

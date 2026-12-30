@@ -135,11 +135,10 @@ Open `src/data/menu.ts`:
    - `banana-leaf-meals.jpg`
    - `grill-chicken.jpg`
    - `chicken-tikka.jpg`
-   - `chicken-shawarma.jpg`
    - `chicken-65.jpg`
    - `parotta-salna.jpg`
    - `idli-dosa-tiffin.jpg`
-   - `south-indian-beverages.jpg`
+   - `murugan-logo.jpg`
 3. Run the optimizer script:
    ```bash
    npm run optimize-images

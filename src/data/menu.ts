@@ -1,12 +1,10 @@
 export type MenuCategoryId =
   | 'all'
-  | 'starters'
   | 'signature-meals'
   | 'biryani-rice'
   | 'grill-tandoori'
-  | 'shawarma-wraps'
+  | 'starters'
   | 'tiffin-parotta'
-  | 'beverages'
   | 'desserts';
 
 export type DietaryType = 'veg' | 'non-veg' | 'egg';
@@ -18,12 +16,9 @@ export type ImageKey =
   | 'banana-leaf-meals'
   | 'grill-chicken'
   | 'chicken-tikka'
-  | 'chicken-shawarma'
   | 'chicken-65'
   | 'parotta-salna'
-  | 'idli-dosa-tiffin'
-  | 'south-indian-beverages'
-  | 'south-indian-tea';
+  | 'idli-dosa-tiffin';
 
 export interface MenuCategory {
   id: MenuCategoryId;
@@ -56,10 +51,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   { id: 'signature-meals', label: 'Signature Meals', tamilLabel: 'சாப்பாடு' },
   { id: 'biryani-rice', label: 'Biryani & Rice', tamilLabel: 'பிரியாணி' },
   { id: 'grill-tandoori', label: 'Grill & Tandoori', tamilLabel: 'கிரில் & தந்தூரி' },
-  { id: 'shawarma-wraps', label: 'Shawarma & Wraps', tamilLabel: 'ஷவர்மா' },
   { id: 'starters', label: 'Starters & Chukka', tamilLabel: 'ஸ்டார்ட்டர்ஸ்' },
   { id: 'tiffin-parotta', label: 'Tiffin & Parotta', tamilLabel: 'டிபன் & பரோட்டா' },
-  { id: 'beverages', label: 'Coffee & Tea', tamilLabel: 'காபி & டீ' },
   { id: 'desserts', label: 'Desserts', tamilLabel: 'இனிப்பு' },
 ];
 
@@ -158,25 +151,6 @@ export const MENU_ITEMS: MenuItem[] = [
     sourceHint: 'Listed on signboard ("Aachi Hot King: Tandoori - Chicken")',
   },
   {
-    id: 'chicken-shawarma',
-    name: 'Chicken Shawarma',
-    tamilName: 'சிக்கன் ஷவர்மா',
-    category: 'shawarma-wraps',
-    description:
-      'Warm toasted flatbread rolled with rotisserie-shaved spiced chicken, crisp veggies, and creamy garlic sauce.',
-    priceInr: 100,
-    isDemoPrice: true,
-    isConfirmedDish: true,
-    dietary: 'non-veg',
-    spiceLevel: 'mild',
-    allergenNote: 'Contains wheat gluten & egg/garlic mayo',
-    imageKey: 'chicken-shawarma',
-    imageAlt:
-      'Sliced chicken shawarma wrap stuffed with spiced shredded chicken and garlic sauce',
-    featured: true,
-    sourceHint: 'Listed on signboard ("Aachi Hot King: Chicken - Shawarma")',
-  },
-  {
     id: 'chicken-65',
     name: 'Chicken 65',
     tamilName: 'சிக்கன் 65',
@@ -265,40 +239,5 @@ export const MENU_ITEMS: MenuItem[] = [
     imageAlt:
       'Aromatic rice dish garnished with fresh herbs served in a traditional bowl',
     sourceHint: 'Signboard lists "பாஸ்ட்புட் & Chinese" and review mentions fried rice — confirm price',
-  },
-  {
-    id: 'south-indian-filter-coffee',
-    name: 'South Indian Filter Coffee',
-    tamilName: 'பில்டர் காபி',
-    category: 'beverages',
-    description:
-      'Authentic freshly brewed decoction degree coffee whipped frothy with hot farm milk and served in classic davara tumblers.',
-    priceInr: 25,
-    isDemoPrice: true,
-    isConfirmedDish: true,
-    dietary: 'veg',
-    allergenNote: 'Contains dairy milk',
-    imageKey: 'south-indian-beverages',
-    imageAlt:
-      'Frothy South Indian degree filter coffee served in stainless steel davara tumbler sets',
-    featured: true,
-    sourceHint: 'Confirmed by owner — restaurant serves South Indian coffee and tea',
-  },
-  {
-    id: 'south-indian-tea',
-    name: 'South Indian Hot Tea',
-    tamilName: 'சுடச்சுட டீ',
-    category: 'beverages',
-    description:
-      'Strong, aromatic South Indian milk tea brewed fresh with tea dust and sugar—ideal alongside morning tiffin or evening snacks.',
-    priceInr: 20,
-    isDemoPrice: true,
-    isConfirmedDish: true,
-    dietary: 'veg',
-    allergenNote: 'Contains dairy milk',
-    imageKey: 'south-indian-tea',
-    imageAlt:
-      'Steaming hot frothy South Indian milk tea in a glass tumbler on a steel saucer',
-    sourceHint: 'Confirmed by owner — restaurant serves South Indian coffee and tea',
   },
 ];

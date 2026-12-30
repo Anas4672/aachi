@@ -10,12 +10,9 @@ const TARGET_DIMENSIONS = {
   'banana-leaf-meals': { width: 1200, height: 900 },
   'grill-chicken': { width: 1200, height: 900 },
   'chicken-tikka': { width: 1200, height: 900 },
-  'chicken-shawarma': { width: 1200, height: 900 },
   'chicken-65': { width: 1200, height: 900 },
   'parotta-salna': { width: 1200, height: 900 },
   'idli-dosa-tiffin': { width: 1200, height: 900 },
-  'south-indian-beverages': { width: 1200, height: 900 },
-  'south-indian-tea': { width: 1200, height: 900 },
   'murugan-logo': { width: 256, height: 256 },
 };
 
