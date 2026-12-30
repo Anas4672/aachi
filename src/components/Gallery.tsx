@@ -93,6 +93,7 @@ export function Gallery({ onOpenMenuCategory }: GalleryProps) {
     return () => window.clearInterval(timer);
   }, [effectiveAutoPlay]);
 
+  // Scroll ONLY the horizontal thumbnail strip (never use scrollIntoView, which hijacks page vertical scroll)
   useEffect(() => {
     const container = trackRef.current;
     if (!container) return;
@@ -100,10 +101,13 @@ export function Gallery({ onOpenMenuCategory }: GalleryProps) {
       `[data-slide-index="${activeIndex}"]`,
     );
     if (activeButton) {
-      activeButton.scrollIntoView({
+      const targetLeft =
+        activeButton.offsetLeft -
+        container.clientWidth / 2 +
+        activeButton.clientWidth / 2;
+      container.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: shouldReduceMotion ? 'auto' : 'smooth',
-        block: 'nearest',
-        inline: 'center',
       });
     }
   }, [activeIndex, shouldReduceMotion]);
