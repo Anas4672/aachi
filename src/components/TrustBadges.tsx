@@ -1,5 +1,6 @@
 import { Drumstick, Flame, Leaf, ShieldCheck, Sparkles, Utensils } from 'lucide-react';
 import { restaurant, type TrustBadgeItem } from '../data/restaurant';
+import { HalalBadge } from './HalalBadge';
 
 const ICON_MAP: Record<TrustBadgeItem['icon'], typeof Sparkles> = {
   sparkles: Sparkles,
@@ -23,6 +24,14 @@ export function TrustBadges() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ul className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
           {confirmedBadges.map((badge) => {
+            if (badge.id === 'halal-status') {
+              return (
+                <li key={badge.id}>
+                  <HalalBadge />
+                </li>
+              );
+            }
+
             const Icon = ICON_MAP[badge.icon];
             return (
               <li

@@ -9,12 +9,12 @@ export interface ImageAssetMeta {
   label: string;
 }
 
+export type ExtendedImageKey = ImageKey | 'murugan-logo';
+
 /**
- * Maps each dish/gallery key to optimized WebP + JPEG/fallback assets inside /public/images/.
- * Replace any file in public/images/ (keeping the filename or updating this map)
- * when the restaurant owner supplies real food photography.
+ * Maps each dish, gallery, and brand emblem key to optimized WebP + JPEG assets inside /public/images/.
  */
-export const IMAGE_ASSETS: Record<ImageKey, ImageAssetMeta> = {
+export const IMAGE_ASSETS: Record<ExtendedImageKey, ImageAssetMeta> = {
   'hero-biryani': {
     webpSrc: '/images/hero-biryani.webp',
     fallbackSrc: '/images/hero-biryani.jpg',
@@ -86,5 +86,13 @@ export const IMAGE_ASSETS: Record<ImageKey, ImageAssetMeta> = {
     height: 900,
     aspectClass: 'aspect-[4/3]',
     label: 'South Indian Beverages',
+  },
+  'murugan-logo': {
+    webpSrc: '/images/murugan-logo.webp',
+    fallbackSrc: '/images/murugan-logo.jpg',
+    width: 256,
+    height: 256,
+    aspectClass: 'aspect-square',
+    label: 'Sri Murugan Emblem',
   },
 };

@@ -60,7 +60,7 @@ export function Gallery() {
           eyebrow="Food Gallery"
           tamilEyebrow="சுவை காட்சிகள்"
           title="Prepared Fresh for Every Meal"
-          description="Representative dish photography showcasing our Tamil Nadu meals, tiffin, biryani, and Aachi Hot King grill counter. Replace with live kitchen photos once confirmed with the owner."
+          description="Explore our Tamil Nadu banana-leaf meals, morning and evening tiffin, flaky parotta, biryani, and Aachi Hot King grill specials."
         />
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

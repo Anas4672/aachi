@@ -37,17 +37,22 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-[#E8DDD0] bg-[#FFFEFA]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-18 sm:px-6 lg:px-8">
-        {/* Brand Wordmark */}
+        {/* Brand Crest with Sri Murugan Emblem */}
         <a
           href="#home"
           className="group flex min-h-12 items-center gap-2.5 rounded-lg pr-2"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B7472A] text-lg font-bold text-[#FFFEFA] shadow-xs transition-transform duration-200 group-hover:scale-105"
-          >
-            ஆ
-          </span>
+          <picture className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-[#E7A33E] bg-[#FFF5E9] shadow-xs transition-transform duration-200 group-hover:scale-105">
+            <source srcSet="/images/murugan-logo.webp" type="image/webp" />
+            <img
+              src="/images/murugan-logo.jpg"
+              alt="Sri Murugan emblem for Aachi Mess"
+              width={44}
+              height={44}
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </picture>
           <span className="flex flex-col leading-tight">
             <span className="font-display text-lg font-bold tracking-tight text-[#29211D] sm:text-xl">
               {restaurant.name}

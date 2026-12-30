@@ -206,12 +206,12 @@ export const restaurant: RestaurantConfig = {
       confirmed: true,
     },
     {
-      // Signboard shows a Halal emblem on the top left; keep hidden until owner confirms current certification/status.
       id: 'halal-status',
-      label: 'Halal Certified',
+      label: 'Halal',
+      tamilLabel: 'حلال',
       icon: 'shield',
-      confirmed: false,
-      note: 'Enable only after owner confirms halal status and applicable certification.',
+      confirmed: true,
+      note: 'Halal emblem displayed per signboard and owner request.',
     },
   ],
   socialLinks: [

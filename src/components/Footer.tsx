@@ -17,12 +17,18 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-3 lg:col-span-2">
             <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#B7472A] text-base font-bold text-[#FFFEFA]"
-              >
-                ஆ
-              </span>
+              <picture className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-[#E7A33E] bg-[#FFFEFA]">
+                <source srcSet="/images/murugan-logo.webp" type="image/webp" />
+                <img
+                  src="/images/murugan-logo.jpg"
+                  alt="Sri Murugan emblem for Aachi Mess"
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </picture>
               <div>
                 <p className="font-display text-lg font-bold text-[#29211D]">
                   {restaurant.name} · <span lang="ta" className="font-tamil">{restaurant.tamilName}</span>
